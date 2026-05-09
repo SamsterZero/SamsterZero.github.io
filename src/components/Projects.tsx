@@ -11,11 +11,11 @@ export default function Projects() {
       hoverBorder: "hover:border-red-500",
     },
     {
-      title: "Fullstack Web Platform",
+      title: "EPUB Reader",
       description:
-        "Next.js frontend with secure Spring Boot backend APIs, deployed on cloud.",
-      image: "https://via.placeholder.com/400x200.png?text=Project+2",
-      href: "",
+        "SvelteKit and customized reader components for reading ebooks using .epub files.",
+      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhh2AjLv6Xd7JuwOtw6njcTLWUUg_eFXxv_BYLlgV5BA&s",
+      href: "https://samsterzero.github.io/reader/",
       color: "text-blue-400",
       hoverBorder: "hover:border-blue-500",
     },
