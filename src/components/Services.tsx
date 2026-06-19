@@ -1,94 +1,74 @@
-"use client";
-
-import { motion } from "framer-motion";
-
 export default function Services() {
   const services = [
     {
-      title: "Backend",
+      title: "Backend Systems",
       description:
-        "Scalable, secure backend systems using Spring Boot, FastAPI, Kafka, and microservices.",
-      color: "text-red-400",
-      hoverBorder: "hover:border-red-500",
-      icon: "dns",
+        "Designing scalable backend architectures, APIs, and distributed systems that handle real-world traffic and business requirements.",
     },
     {
-      title: "UI/UX",
+      title: "Web Applications",
       description:
-        "Responsive, modern web apps with React & Next.js built for performance and UX.",
-      color: "text-blue-400",
-      hoverBorder: "hover:border-blue-500",
-      icon: "laptop_mac",
+        "Building responsive and performant web experiences with modern frameworks, strong accessibility, and clean user interfaces.",
     },
     {
-      title: "Cloud & DevOps",
+      title: "Cloud Infrastructure",
       description:
-        "Cloud-native apps with Docker, CI/CD pipelines, and observability with Prometheus & Grafana.",
-      color: "text-red-400",
-      hoverBorder: "hover:border-red-500",
-      icon: "cloud",
+        "Deploying, monitoring, and operating applications using containerized and cloud-native workflows with observability built in.",
     },
     {
-      title: "API Security",
+      title: "Platform Security",
       description:
-        "Secure APIs with JWT/OAuth2, API Gateway patterns, and distributed architecture.",
-      color: "text-blue-400",
-      hoverBorder: "hover:border-blue-500",
-      icon: "security",
+        "Implementing authentication, authorization, API protection, and secure development practices across the application stack.",
     },
   ];
 
-  // Motion variants for staggered entrance
-  const container = {
-    hidden: {},
-    show: {
-      transition: {
-        staggerChildren: 0.15,
-      },
-    },
-  };
-
-  const card = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-    hover: { scale: 1.05 },
-  };
-
   return (
-    <section id="services" className="mb-20">
-      <h2 className="text-3xl font-bold text-gray-100 mb-10 inline-block relative">
-        💼 Services
-        <span className="absolute left-0 -bottom-2 w-full h-1 bg-gradient-to-r from-red-500 via-blue-500 to-red-500 rounded-full"></span>
-      </h2>
+    <section id="services" className="py-20 md:py-32">
+      <div className="mb-12 md:mb-16">
+        <p className="mb-3 text-xs font-medium uppercase tracking-[0.3em] text-zinc-500">
+          What I Do
+        </p>
 
-      <motion.div
-        className="grid md:grid-cols-2 lg:grid-cols-4 gap-8"
-        variants={container}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.2 }}
-      >
-        {services.map((service, index) => (
-          <motion.div
-            key={index}
-            className={`bg-neutral-800 p-6 rounded-xl shadow hover:shadow-xl border border-neutral-700 ${service.hoverBorder} cursor-pointer`}
-            variants={card}
-            whileHover="hover"
+        <h2 className="text-3xl font-bold text-white md:text-5xl">
+          Areas of Expertise
+        </h2>
+
+        <p className="mt-4 max-w-2xl text-base text-zinc-400 md:text-lg">
+          I specialize in building reliable software systems from backend
+          services and APIs to modern web applications and cloud platforms.
+        </p>
+      </div>
+
+      <div className="grid gap-6 md:grid-cols-2">
+        {services.map((service) => (
+          <div
+            key={service.title}
+            className="
+              group
+              rounded-2xl
+              border
+              border-zinc-800
+              bg-zinc-900/40
+              p-5
+              backdrop-blur-sm
+              transition-all
+              duration-300
+              hover:-translate-y-1
+              hover:border-zinc-600
+              active:scale-[0.99]
+              md:p-8
+            "
           >
-            <div className="flex items-center gap-2 mb-3">
-              <motion.span
-                className={`material-icons ${service.color} text-2xl`}
-              >
-                {service.icon}
-              </motion.span>
-              <h3 className={`text-xl font-semibold ${service.color}`}>
-                {service.title}
-              </h3>
-            </div>
-            <p className="text-gray-400">{service.description}</p>
-          </motion.div>
+            <h3 className="mb-3 text-xl font-semibold text-white md:text-2xl">
+              {service.title}
+            </h3>
+
+            <p className="text-sm leading-relaxed text-zinc-400 md:text-base">
+              {service.description}
+            </p>
+          </div>
         ))}
-      </motion.div>
+      </div>
     </section>
   );
 }

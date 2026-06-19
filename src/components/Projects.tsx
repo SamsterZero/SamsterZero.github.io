@@ -1,52 +1,125 @@
-// components/Projects.js
+import { ExternalLink } from "lucide-react";
+
+const projects = [
+  {
+    title: "Mail0",
+    description:
+      "Production-ready email infrastructure for OTP verification, password recovery, welcome emails, and transactional messaging workflows.",
+    image: "/Mail0.png",
+    href: "https://github.com/SamsterZero/MailZero",
+    stack: ["Spring Boot", "PostgreSQL", "JWT", "REST APIs"],
+  },
+  {
+    title: "Granthalay",
+    description:
+      "A browser-based ebook reading experience with chapter navigation, reading progress persistence, and customizable typography.",
+    image: "/Granthalay.png",
+    href: "https://samsterzero.github.io/reader/",
+    stack: ["SvelteKit", "TypeScript", "EPUB.js"],
+  },
+];
+
 export default function Projects() {
-  const projects = [
-    {
-      title: "Mail0 – Email OTP & Transactional Service",
-      description:
-        "Spring Boot application for secure OTP verification, welcome emails, and password reset flows.",
-      image: "/Mail0.png",
-      href: "https://github.com/SamsterZero/MailZero",
-      color: "text-red-400",
-      hoverBorder: "hover:border-red-500",
-    },
-    {
-      title: "EPUB Reader",
-      description:
-        "SvelteKit and customized reader components for reading ebooks using .epub files.",
-      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhh2AjLv6Xd7JuwOtw6njcTLWUUg_eFXxv_BYLlgV5BA&s",
-      href: "https://samsterzero.github.io/reader/",
-      color: "text-blue-400",
-      hoverBorder: "hover:border-blue-500",
-    },
-  ];
-
   return (
-    <section id="projects" className="mb-20">
-      <h2 className="text-3xl font-bold text-gray-100 mb-10 inline-block relative">
-        🚀 Projects
-        <span className="absolute left-0 -bottom-2 w-full h-1 bg-gradient-to-r from-red-500 via-blue-500 to-red-500 rounded-full"></span>
-      </h2>
+    <section id="projects" className="py-20 md:py-32">
+      <div className="mb-12 md:mb-16">
+        <p className="mb-3 text-xs font-medium uppercase tracking-[0.3em] text-zinc-500">
+          Portfolio
+        </p>
 
-      <div className="grid md:grid-cols-2 gap-8">
-        {projects.map((project, index) => (
+        <h2 className="text-3xl font-bold text-white md:text-5xl">
+          Featured Projects
+        </h2>
+
+        <p className="mt-4 max-w-2xl text-base text-zinc-400 md:text-lg">
+          A selection of products, platforms, and developer tools I've designed
+          and built.
+        </p>
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        {projects.map((project) => (
           <a
-            key={index}
+            key={project.title}
+            href={project.href}
             target="_blank"
             rel="noopener noreferrer"
-            href={project.href}
-            className={`bg-neutral-800 rounded-xl overflow-hidden shadow border border-neutral-700 ${project.hoverBorder} hover:shadow-xl transition`}
+            className="
+              group
+              overflow-hidden
+              rounded-2xl
+              border
+              border-zinc-800
+              bg-zinc-900/40
+              backdrop-blur-sm
+              transition
+              duration-300
+              hover:-translate-y-1
+              hover:border-zinc-600
+              active:scale-[0.99]
+            "
           >
-            <img
-              src={project.image}
-              className="w-full h-52 object-cover border-b border-neutral-700"
-              alt={project.title}
-            />
-            <div className="p-4">
-              <h4 className={`text-lg font-semibold ${project.color} mb-2`}>
+            {/* Image */}
+            <div className="relative overflow-hidden">
+              <img
+                src={project.image}
+                alt={project.title}
+                loading="lazy"
+                className="
+                  h-48
+                  w-full
+                  object-cover
+                  transition-transform
+                  duration-700
+                  group-hover:scale-105
+                  sm:h-56
+                  md:h-64
+                "
+              />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
+            </div>
+
+            {/* Content */}
+            <div className="p-5 md:p-8">
+              <h3 className="mb-3 text-xl font-semibold text-white md:text-2xl">
                 {project.title}
-              </h4>
-              <p className="text-gray-400">{project.description}</p>
+              </h3>
+
+              <p className="mb-5 text-sm leading-relaxed text-zinc-400 md:text-base">
+                {project.description}
+              </p>
+
+              {/* Stack */}
+              <div className="mb-6 flex flex-wrap gap-2">
+                {project.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="
+                      rounded-full
+                      border
+                      border-zinc-700
+                      px-2.5
+                      py-1
+                      text-[11px]
+                      font-medium
+                      text-zinc-400
+                      md:text-xs
+                    "
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              {/* Footer */}
+              <div className="flex items-center justify-between border-t border-zinc-800 pt-5">
+                <span className="text-sm font-medium text-zinc-500">
+                  View Project
+                </span>
+
+                <ExternalLink className="h-4 w-4 text-zinc-400 transition-transform group-hover:translate-x-1" />
+              </div>
             </div>
           </a>
         ))}

@@ -4,39 +4,45 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+	variable: "--font-geist-sans",
+	subsets: ["latin"],
 });
 
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+	variable: "--font-geist-mono",
+	subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Samster Zero",
-  description: "A Next.js Portfolio",
+	title: "Vinay Mhatre | Full Stack Engineer",
+	description:
+		"Portfolio of Vinay Mhatre. Building scalable backend systems, cloud-native applications, and modern web experiences.",
+	openGraph: {
+		title: "Vinay Mhatre | Full Stack Engineer",
+		description:
+			"Building scalable backend systems and modern web applications.",
+		type: "website",
+	},
 };
 
 export default function RootLayout({
-  children,
+	children,
 }: Readonly<{
-  children: React.ReactNode;
+	children: React.ReactNode;
 }>) {
-  return (
-    <html lang="en">
-      <head>
-        {/* ✅ Load Material Icons globally */}
-        <link
-          href="https://fonts.googleapis.com/icon?family=Material+Icons"
-          rel="stylesheet"
-        />
-      </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} bg-black text-gray-200 font-inter antialiased`}
-      >
-        {children}
-      </body>
-    </html>
-  );
+	return (
+		<html lang="en">
+			<body
+				className={`
+          ${geistSans.variable}
+          ${geistMono.variable}
+          bg-black
+          text-gray-200
+          font-mono
+          antialiased`}
+			>
+				{children}
+			</body>
+		</html>
+	);
 }

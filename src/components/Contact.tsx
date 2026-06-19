@@ -1,48 +1,114 @@
-// components/Contact.js
+import { ArrowRight, Mail } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
+
 export default function Contact() {
-  const contactLinks = [
+  const links = [
     {
-      label: "Email Me",
-      href: "mailto:vinaymhatre@gmail.com",
-      className: "bg-red-500 hover:bg-red-600"
+      label: "GitHub",
+      href: "https://github.com/SamsterZero",
+      icon: FaGithub,
     },
     {
-      label: "LinkedIn", 
+      label: "LinkedIn",
       href: "https://www.linkedin.com/in/vinay-mhatre-401595206",
-      className: "bg-blue-600 hover:bg-blue-700",
-      target: "_blank"
-    },
-    {
-        label:"Github",
-        href: "https://github.com/SamsterZero",
-        className: "bg-black hover:bg-neutral-600",
-        target: "_blank"
-    },
-    {
-      label: "X",
-      href: "https://x.com/Samster_Zero", 
-      className: "bg-black hover:bg-neutral-600",
-      target: "_blank"
+      icon: FaLinkedin,
     },
   ];
 
   return (
-    <section id="contact" className="container mx-auto rounded-xl p-8 text-center bg-neutral-800">
-      <h2 className="text-3xl font-bold text-gray-100 mb-10 inline-block relative">
-        📫 Contact Me
-      </h2>
-      
-      <div className="flex justify-center gap-4 flex-wrap">
-        {contactLinks.map((link, index) => (
+    <section id="contact" className="py-20 md:py-32">
+      <div
+        className="
+          mx-auto
+          max-w-4xl
+          rounded-2xl
+          border
+          border-zinc-800
+          bg-zinc-900/40
+          p-6
+          text-center
+          backdrop-blur-sm
+          md:p-12
+        "
+      >
+        <p className="mb-3 text-xs font-medium uppercase tracking-[0.3em] text-zinc-500">
+          Contact
+        </p>
+
+        <h2 className="text-3xl font-bold text-white md:text-5xl">
+          Let's Build Something Great
+        </h2>
+
+        <p className="mx-auto mt-5 max-w-2xl text-base text-zinc-400 md:mt-6 md:text-lg">
+          I'm always interested in discussing software engineering, backend
+          architecture, distributed systems, and new opportunities.
+        </p>
+
+        {/* Primary CTA */}
+        <div className="mt-8 md:mt-10">
           <a
-            key={index}
-            href={link.href}
-            target={link.target}
-            className={`${link.className} text-white px-5 py-2 rounded-lg font-semibold transition`}
+            href="mailto:vinaymhatre@gmail.com"
+            className="
+              inline-flex
+              w-full
+              items-center
+              justify-center
+              gap-2
+              rounded-xl
+              bg-white
+              px-6
+              py-3
+              font-semibold
+              text-black
+              transition
+              hover:opacity-90
+              active:scale-[0.98]
+              sm:w-auto
+            "
           >
-            {link.label}
+            <Mail size={18} />
+            Get In Touch
+            <ArrowRight size={18} />
           </a>
-        ))}
+        </div>
+
+        {/* Social links */}
+        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+          {links.map((link) => {
+            const Icon = link.icon;
+
+            return (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="
+                  inline-flex
+                  w-full
+                  items-center
+                  justify-center
+                  gap-2
+                  rounded-xl
+                  border
+                  border-zinc-700
+                  px-4
+                  py-3
+                  text-sm
+                  text-zinc-300
+                  transition
+                  hover:border-zinc-500
+                  hover:bg-zinc-800/50
+                  active:scale-[0.98]
+                  sm:w-auto
+                "
+              >
+                <Icon size={18} />
+                {link.label}
+              </a>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
