@@ -1,6 +1,17 @@
 import { ExternalLink } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { useState } from "react";
+import { Badge } from "./ui/badge";
 
 const projects = [
+  {
+    title: "Atlassify",
+    description:
+      "A gorgeous, high-performance map dashboard built with MapLibre GL and Next.js.",
+    image: "/Atlasify.png",
+    href: "https://samsterzero.github.io/maps/",
+    stack: ["Next.js", "TypeScript", "MapLibre"],
+  },
   {
     title: "Mail0",
     description:
@@ -20,9 +31,12 @@ const projects = [
 ];
 
 export default function Projects() {
+  const [selected, setSelected] = useState(projects[0]);
+
   return (
     <section id="projects" className="py-20 md:py-32">
-      <div className="mb-12 md:mb-16">
+      {/* Header */}
+      <div className="mb-12 md:mb-8">
         <p className="mb-3 text-xs font-medium uppercase tracking-[0.3em] text-zinc-500">
           Portfolio
         </p>
@@ -37,92 +51,124 @@ export default function Projects() {
         </p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        {projects.map((project) => (
-          <a
-            key={project.title}
-            href={project.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="
-              group
-              overflow-hidden
-              rounded-2xl
-              border
-              border-zinc-800
-              bg-zinc-900/40
-              backdrop-blur-sm
-              transition
-              duration-300
-              hover:-translate-y-1
-              hover:border-zinc-600
-              active:scale-[0.99]
-            "
-          >
-            {/* Image */}
-            <div className="relative overflow-hidden">
-              <img
-                src={project.image}
-                alt={project.title}
-                loading="lazy"
-                className="
-                  h-48
-                  w-full
-                  object-cover
-                  transition-transform
-                  duration-700
-                  group-hover:scale-105
-                  sm:h-56
-                  md:h-64
-                "
+      {/* Layout */}
+      <div className="grid gap-8 lg:grid-cols-[2.2fr_1fr]">
+        {/* HERO */}
+        <a
+          href={selected.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative group overflow-hidden rounded-3xl border border-zinc-800 bg-black"
+        >
+          {/* Background Image */}
+          <div className="absolute inset-0">
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={selected.image}
+                src={selected.image}
+                alt={selected.title}
+                initial={{ scale: 1.08, opacity: 0 }}
+                animate={{ scale: 1.02, opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.6 }}
+                className="h-full w-full object-cover"
               />
+            </AnimatePresence>
 
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
-            </div>
+            {/* Gradients */}
+            <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-black/10" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
+          </div>
 
-            {/* Content */}
-            <div className="p-5 md:p-8">
-              <h3 className="mb-3 text-xl font-semibold text-white md:text-2xl">
-                {project.title}
-              </h3>
+          {/* Content */}
+          <div className="relative z-10 flex min-h-[520px] flex-col justify-end p-8 md:p-12">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={selected.title}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.35 }}
+                className="max-w-xl"
+              >
+                <h3 className="text-3xl md:text-5xl font-semibold text-white">
+                  {selected.title}
+                </h3>
 
-              <p className="mb-5 text-sm leading-relaxed text-zinc-400 md:text-base">
-                {project.description}
-              </p>
+                <p className="mt-4 text-sm md:text-base text-zinc-300 leading-relaxed">
+                  {selected.description}
+                </p>
 
-              {/* Stack */}
-              <div className="mb-6 flex flex-wrap gap-2">
-                {project.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="
-                      rounded-full
-                      border
-                      border-zinc-700
-                      px-2.5
-                      py-1
-                      text-[11px]
-                      font-medium
-                      text-zinc-400
-                      md:text-xs
-                    "
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
+                {/* Stack */}
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {selected.stack.map((tech) => (
+                    <Badge
+                      key={tech}
+                      variant="outline"
+                      className="border-zinc-700 text-zinc-300"
+                    >
+                      {tech}
+                    </Badge>
+                  ))}
+                </div>
 
-              {/* Footer */}
-              <div className="flex items-center justify-between border-t border-zinc-800 pt-5">
-                <span className="text-sm font-medium text-zinc-500">
-                  View Project
+                {/* CTA */}
+                <div className="mt-8 flex items-center gap-3">
+                  <span className="text-sm text-zinc-400">Open Project</span>
+                  <ExternalLink className="h-4 w-4 text-zinc-400 transition-transform group-hover:translate-x-1" />
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </a>
+
+        {/* SIDEBAR (responsive rail → column) */}
+        <div className="flex gap-3 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible">
+          {projects.map((project) => {
+            const isActive = selected.title === project.title;
+
+            return (
+              <button
+                type="button"
+                key={project.title}
+                onClick={() => setSelected(project)}
+                className={`
+					group flex-shrink-0 lg:flex lg:w-full lg:items-center lg:gap-3
+					rounded-xl border p-1 lg:p-2 transition-all
+					${
+					isActive
+						? "border-zinc-600 bg-zinc-900/60"
+						: "border-zinc-800 hover:border-zinc-700"
+					}
+				`}
+              >
+                {/* Square thumbnail */}
+                <div className="relative h-12 w-12 overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-black/20" />
+                </div>
+
+                {/* Name (desktop only) */}
+                <span
+                  className={`hidden lg:block text-sm font-medium ${
+                    isActive ? "text-white" : "text-zinc-400"
+                  }`}
+                >
+                  {project.title}
                 </span>
 
-                <ExternalLink className="h-4 w-4 text-zinc-400 transition-transform group-hover:translate-x-1" />
-              </div>
-            </div>
-          </a>
-        ))}
+                {/* Active dot */}
+                {isActive && (
+                  <span className="ml-auto hidden lg:block h-2 w-2 rounded-full bg-zinc-400" />
+                )}
+              </button>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
