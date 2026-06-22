@@ -23,6 +23,9 @@ export const metadata: Metadata = {
 			"Building scalable backend systems and modern web applications.",
 		type: "website",
 	},
+	icons: {
+		icon: '/icon.webp',
+	},
 };
 
 export default function RootLayout({

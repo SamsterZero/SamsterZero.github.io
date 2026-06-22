@@ -1,3 +1,5 @@
+"use client";
+
 import { ExternalLink } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
@@ -136,10 +138,10 @@ export default function Projects() {
 					group flex-shrink-0 lg:flex lg:w-full lg:items-center lg:gap-3
 					rounded-xl border p-1 lg:p-2 transition-all
 					${
-					isActive
-						? "border-zinc-600 bg-zinc-900/60"
-						: "border-zinc-800 hover:border-zinc-700"
-					}
+            isActive
+              ? "border-zinc-600 bg-zinc-900/60"
+              : "border-zinc-800 hover:border-zinc-700"
+          }
 				`}
               >
                 {/* Square thumbnail */}
