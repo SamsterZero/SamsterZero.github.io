@@ -27,7 +27,7 @@ const projects = [
     description:
       "A browser-based ebook reading experience with chapter navigation, reading progress persistence, and customizable typography.",
     image: "/Granthalay.png",
-    href: "https://samsterzero.github.io/reader/",
+    href: "https://samsterzero.github.io/Granthalay/",
     stack: ["SvelteKit", "TypeScript", "EPUB.js"],
   },
 ];
